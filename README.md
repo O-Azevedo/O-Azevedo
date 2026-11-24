@@ -99,7 +99,7 @@ Loja de uma análise personalizada para 2027, entregue em áudios e PDF. O fluxo
 
 ### 🛡️ [HackQuiz](https://hackquiz-blackbox.vercel.app) — aprendizagem em cibersegurança
 
-<sub><!-- auto:hackquiz-versao -->v1.5.5<!-- /auto:hackquiz-versao --> · HTML/CSS/JS · Firebase · Cloudflare Pages</sub>
+<sub><!-- auto:hackquiz-versao -->v1.5.6<!-- /auto:hackquiz-versao --> · HTML/CSS/JS · Firebase · Cloudflare Pages</sub>
 
 Plataforma em português para estudar segurança da informação por competências: **<!-- auto:hackquiz-perguntas -->173<!-- /auto:hackquiz-perguntas --> perguntas em <!-- auto:hackquiz-materias -->9<!-- /auto:hackquiz-materias --> matérias**, **<!-- auto:hackquiz-exercicios -->30<!-- /auto:hackquiz-exercicios --> exercícios práticos** e um glossário de <!-- auto:hackquiz-termos -->57<!-- /auto:hackquiz-termos --> termos, com explicações referenciadas e repetição espaçada.
 
@@ -137,14 +137,14 @@ Projetos em que exercito arquitetura de conteúdo, simulação e testes automati
 | **[Co(Crie) Seu Ano](https://cocrie-seu-ano.abertos2027.workers.dev)** | v0.3.0 | 14/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fcocrie-seu-ano.abertos2027.workers.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://cocrie-seu-ano.abertos2027.workers.dev) |
 | **[Minha Retrospectiva 2026](https://minha-retrospectiva-2026.pages.dev)** | v0.5.2 | 13/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fminha-retrospectiva-2026.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://minha-retrospectiva-2026.pages.dev) |
 | **[Caminhos Abertos 2027](https://caminhos.abertos2027.workers.dev)** | v1.0.1 | 13/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fcaminhos.abertos2027.workers.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://caminhos.abertos2027.workers.dev) |
-| **[HackQuiz](https://hackquiz-blackbox.vercel.app)** | v1.5.5 | 29/10/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fhackquiz-blackbox.vercel.app&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://hackquiz-blackbox.vercel.app) |
+| **[HackQuiz](https://hackquiz-blackbox.vercel.app)** | v1.5.6 | 29/10/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fhackquiz-blackbox.vercel.app&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://hackquiz-blackbox.vercel.app) |
 | **[Runas & Hordas](https://runas-e-hordas.pages.dev)** | v0.26.0 | 07/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Frunas-e-hordas.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://runas-e-hordas.pages.dev) |
 | **[Ilumbá](https://ilumba.vercel.app)** | v0.103.0 | 06/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Filumba.vercel.app&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://ilumba.vercel.app) |
 | **[Sombraluz](https://sombraluz.pages.dev)** | v0.45.1 | 31/10/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fsombraluz.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://sombraluz.pages.dev) |
 
 <!-- /auto:status -->
 
-<sub>Tabela, versões e números do HackQuiz atualizados por uma GitHub Action deste repositório. Última mudança: <!-- auto:atualizado -->22/11/2026<!-- /auto:atualizado -->.</sub>
+<sub>Tabela, versões e números do HackQuiz atualizados por uma GitHub Action deste repositório. Última mudança: <!-- auto:atualizado -->24/11/2026<!-- /auto:atualizado -->.</sub>
 
 ## Competências
 
