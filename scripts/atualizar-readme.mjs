@@ -19,25 +19,32 @@ const DONO = 'O-Azevedo';
 const README = new URL('../README.md', import.meta.url);
 const TOKEN = process.env.PROFILE_TOKEN || '';
 
-// A ordem aqui é a ordem da tabela: o projeto principal e o bônus primeiro,
-// depois os outros produtos no ar, depois os jogos.
+// A ordem aqui é a ordem da tabela: os projetos principais primeiro (com o bônus
+// logo depois do Co(Crie)), depois os outros produtos no ar, depois os jogos.
 // Os que não têm `versaoPublica` não publicam a versão no site: só o token (releases) atualiza.
+// Os que não têm `site` são privados: aparecem sem link, com "privado" na coluna do site.
+// `versaoNoRepo` lê a versão de um arquivo do repositório quando ainda não há release.
 const PROJETOS = [
   { id: 'cocrie', nome: 'Co(Crie) Seu Ano', repo: 'cocrie-seu-ano', site: 'https://cocrie-seu-ano.abertos2027.workers.dev' },
   { id: 'retrospectiva', nome: 'Minha Retrospectiva 2026', repo: 'minha-retrospectiva-2026', site: 'https://minha-retrospectiva-2026.pages.dev' },
-  { id: 'caminhos', nome: 'Caminhos Abertos 2027', repo: 'caminhos-abertos-2027', site: 'https://caminhos.abertos2027.workers.dev' },
+  { id: 'tharveth', nome: 'Tharveth', repo: 'GameRoblox' },
+  {
+    id: 'screentools', nome: 'Screen Tools', repo: 'Screen-Tools',
+    versaoNoRepo: async () => (await api(`/repos/${DONO}/Screen-Tools/contents/pyproject.toml`, 'application/vnd.github.raw+json')).corpo.match(/^version\s*=\s*"([^"]+)"/m)?.[1],
+  },
   {
     id: 'hackquiz', nome: 'HackQuiz', repo: 'hackquiz', site: 'https://hackquiz-blackbox.vercel.app',
     // A landing mostra "Versão X.Y.Z" no rodapé.
     versaoPublica: async () => (await texto('https://hackquiz-blackbox.vercel.app/')).match(/Versão (\d+\.\d+\.\d+)/)?.[1],
   },
   {
-    id: 'runas', nome: 'Runas & Hordas', repo: 'runas-e-hordas', site: 'https://runas-e-hordas.pages.dev',
-    versaoPublica: async () => JSON.parse(await texto('https://runas-e-hordas.pages.dev/version.json')).version,
-  },
-  {
     id: 'rpg', nome: 'Ilumbá', repo: 'RPG_espiritual', site: 'https://ilumba.vercel.app',
     versaoPublica: async () => JSON.parse(await texto('https://ilumba.vercel.app/version.json')).version,
+  },
+  { id: 'caminhos', nome: 'Caminhos Abertos 2027', repo: 'caminhos-abertos-2027', site: 'https://caminhos.abertos2027.workers.dev' },
+  {
+    id: 'runas', nome: 'Runas & Hordas', repo: 'runas-e-hordas', site: 'https://runas-e-hordas.pages.dev',
+    versaoPublica: async () => JSON.parse(await texto('https://runas-e-hordas.pages.dev/version.json')).version,
   },
   {
     id: 'sombraluz', nome: 'Sombraluz', repo: 'sombraluz', site: 'https://sombraluz.pages.dev',
@@ -87,6 +94,14 @@ async function numerosHackquiz() {
   };
 }
 
+// Quantos arquivos *.spec.luau a pasta tests/ do Tharveth tem (a árvore do
+// repositório numa chamada só).
+async function specsTharveth() {
+  const { corpo } = await api(`/repos/${DONO}/GameRoblox/git/trees/HEAD?recursive=1`);
+  if (corpo.truncated) throw new Error('árvore truncada');
+  return corpo.tree.filter(f => f.type === 'blob' && /^tests\/.*\.spec\.luau$/.test(f.path)).length;
+}
+
 const dataBR = iso => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
 function lerTrecho(md, nome) {
@@ -121,18 +136,23 @@ async function main() {
       commits = await tentar(`${p.repo}: commits`, () => commitsDesde(p.repo, desde));
     }
     if (p.versaoPublica) versao ??= await tentar(`${p.id}: versão no site`, p.versaoPublica);
+    if (TOKEN && p.versaoNoRepo) versao ??= await tentar(`${p.id}: versão no repositório`, p.versaoNoRepo);
 
     md = trocarTrecho(md, `${p.id}-versao`, versao && `v${versao}`);
     // O que não foi descoberto agora mantém o valor anterior da tabela.
-    const antiga = (antigaTabela.split('\n').find(l => l.includes(`[${p.nome}]`)) || '').split('|').map(s => s.trim());
-    const site = `[![site](https://img.shields.io/website?url=${encodeURIComponent(p.site)}&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](${p.site})`;
-    linhas.push(`| **[${p.nome}](${p.site})** | ${versao ? `v${versao}` : antiga[2] || '—'} | ${data || antiga[3] || '—'} | ${commits ?? (antiga[4] || '—')} | ${site} |`);
+    const nome = p.site ? `**[${p.nome}](${p.site})**` : `**${p.nome}**`;
+    const antiga = (antigaTabela.split('\n').find(l => l.startsWith(`| ${nome} |`)) || '').split('|').map(s => s.trim());
+    const site = p.site
+      ? `[![site](https://img.shields.io/website?url=${encodeURIComponent(p.site)}&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](${p.site})`
+      : 'privado';
+    linhas.push(`| ${nome} | ${versao ? `v${versao}` : antiga[2] || '—'} | ${data || antiga[3] || '—'} | ${commits ?? (antiga[4] || '—')} | ${site} |`);
   }
   md = trocarTrecho(md, 'status', linhas.join('\n') + '\n\n');
 
   if (TOKEN) {
     const n = await tentar('hackquiz: números', numerosHackquiz);
     if (n) for (const [k, v] of Object.entries(n)) md = trocarTrecho(md, `hackquiz-${k}`, v);
+    md = trocarTrecho(md, 'tharveth-specs', await tentar('tharveth: testes', specsTharveth));
   }
 
   // A data só muda quando outra coisa mudou: sem isso haveria um commit por dia

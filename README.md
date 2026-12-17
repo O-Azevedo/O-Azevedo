@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="#-projeto-principal-cocrie-seu-ano">Projeto principal</a> ·
-  <a href="#outros-produtos-no-ar">Produtos no ar</a> ·
+  <a href="#projetos-principais">Projetos principais</a> ·
+  <a href="#outros-produtos-no-ar">Outros produtos</a> ·
   <a href="#em-desenvolvimento">Em desenvolvimento</a> ·
   <a href="#jogos">Jogos</a> ·
   <a href="#situação-dos-projetos">Situação</a> ·
@@ -28,6 +28,9 @@
   <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=000">
   <img alt="TryHackMe" src="https://img.shields.io/badge/TryHackMe-212C42?style=flat-square&logo=tryhackme&logoColor=88CC14">
   <img alt="CTF" src="https://img.shields.io/badge/CTF-player-C0392B?style=flat-square">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=fff">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=fff">
+  <img alt="Roblox" src="https://img.shields.io/badge/Roblox_·_Luau-000?style=flat-square&logo=roblox&logoColor=fff">
   <img alt="Godot" src="https://img.shields.io/badge/Godot_4-478CBF?style=flat-square&logo=godotengine&logoColor=fff">
 </p>
 
@@ -39,9 +42,23 @@ Sou estudante de **cibersegurança** e desenvolvedor. Construo **produtos digita
 
 Trabalho na interseção entre **segurança, engenharia e experiência de uso**: entender o problema, construir a solução, integrar serviços (Kiwify, Mercado Pago, Mercado Livre), testar os casos esperados e os inesperados e publicar na **Cloudflare** (Workers, Pages, D1, R2), com banco **Neon (PostgreSQL)** quando o projeto pede.
 
-Estudo segurança ofensiva e defensiva, participo de CTFs e treino no TryHackMe. Pratico apenas em sistemas próprios ou ambientes autorizados, com escopo definido e divulgação responsável.
+Estudo segurança ofensiva e defensiva, participo de CTFs e treino no TryHackMe, e transformo esse estudo em ferramenta: o **Screen Tools** automatiza o reconhecimento em alvos autorizados. Pratico apenas em sistemas próprios ou ambientes autorizados, com escopo definido e divulgação responsável.
 
-## ⭐ Projeto principal: Co(Crie) Seu Ano
+Fora da web, desenvolvo jogos com o mesmo rigor: o **Tharveth**, RPG para Roblox, e o **Ilumbá**, RPG 2D em Godot, têm a lógica coberta por testes e simulações no CI.
+
+## Projetos principais
+
+| | Projeto | O que é |
+|---|---|---|
+| 🌅 | [**Co(Crie) Seu Ano**](#cocrie) | Produto digital de planejamento do ano: página de vendas, checkout e app bônus com acesso por código |
+| ⚔️ | [**Tharveth**](#tharveth) | RPG de fantasia medieval sombria para Roblox, com combate julgado no servidor e simulações no CI |
+| 🔎 | [**Screen Tools**](#screen-tools) | Plataforma modular de automação de pentest/OSINT que só roda contra alvos autorizados |
+| 🛡️ | [**HackQuiz**](#hackquiz) | Plataforma em português para estudar cibersegurança por competências |
+| ✨ | [**Ilumbá**](#ilumba) | RPG 2D de vida e pós-vida em Godot, com vidas inteiras simuladas no CI |
+
+<a id="cocrie"></a>
+
+### 🌅 Co(Crie) Seu Ano — página de vendas, pagamento e app bônus
 
 <p align="center">
   <a href="https://cocrie-seu-ano.abertos2027.workers.dev"><img src="img/cocrie-seu-ano.jpg" alt="Co(Crie) Seu Ano 2027" width="720"></a>
@@ -62,7 +79,7 @@ flowchart LR
   D --> E["Leitura individual<br/>e link para compartilhar"]
 ```
 
-### 🌅 [A página](https://cocrie-seu-ano.abertos2027.workers.dev) — Co(Crie) Seu Ano
+#### [A página](https://cocrie-seu-ano.abertos2027.workers.dev) — Co(Crie) Seu Ano
 
 <sub><!-- auto:cocrie-versao -->v0.3.0<!-- /auto:cocrie-versao --> · HTML/CSS/JS sem build · Cloudflare Workers (static assets) · Kiwify</sub>
 
@@ -71,7 +88,7 @@ flowchart LR
 - **Só a pasta `public/` vai ao ar.** A primeira versão publicava o repositório inteiro (README, changelog, workflow); a correção virou regra no `wrangler.jsonc`.
 - Versão semântica, changelog e release com os arquivos nomeados pela versão a cada tag.
 
-### 🎁 [O bônus](https://minha-retrospectiva-2026.pages.dev) — Minha Retrospectiva 2026
+#### 🎁 [O bônus](https://minha-retrospectiva-2026.pages.dev) — Minha Retrospectiva 2026
 
 <sub><!-- auto:retrospectiva-versao -->v0.5.2<!-- /auto:retrospectiva-versao --> · JavaScript · Cloudflare Pages · Functions · D1</sub>
 
@@ -82,6 +99,69 @@ Quiz de 15 perguntas que devolve uma leitura individual, montada por regras que 
 - Sem uso simultâneo: entrar em outro aparelho encerra a sessão anterior.
 - Link de compartilhamento que mostra só o resultado, sem nome, e-mail ou respostas.
 - Dados pessoais com prazo de guarda definido (12 meses) e roteiro para pedidos de titulares (LGPD); liberação de nova resposta pelo suporte com um workflow do GitHub Actions; deploy automático depois dos testes.
+
+<a id="tharveth"></a>
+
+### ⚔️ Tharveth — RPG de fantasia sombria para Roblox
+
+<sub><!-- auto:tharveth-versao -->v0.36.0<!-- /auto:tharveth-versao --> · Luau · Roblox Studio · Rojo · Lune · StyLua · Selene · GitHub Actions</sub>
+
+RPG de fantasia medieval sombria estilizada (nome provisório). O jogador nasce plebeu numa família de ofício, desperta a bênção de um dos deuses aos 12 anos e escolhe a própria trajetória: combate, ofício, comércio, exploração ou construção, num mundo que lembra o que foi feito nele. O princípio do design: **a sorte define a variedade, a habilidade define o teto**.
+
+- **Combate de leitura do adversário:** guardas inspiradas em escolas reais de espada, aparo perfeito com contra-ataque, finta, barra de equilíbrio e golpes inimigos que o corpo anuncia.
+- **O servidor decide tudo**, com compensação de latência no aparo; a simulação de combate no CI confere que a defesa continua justa com atraso de rede.
+- **Lógica pura separada do Roblox**, testada fora do Studio com Lune: <!-- auto:tharveth-specs -->125<!-- /auto:tharveth-specs --> arquivos de teste e simulações de combate, progressão, despertar, caça, pesca, forja, lavoura e envelhecimento.
+- Vila viva: aldeões com ofício, rotina por hora do dia, andar com passo de gente e portas que abrem; construção livre em qualquer chão, com a obra conferida no servidor.
+- Perfis versionados com migração automática, enciclopédia de bênçãos, painel de admin para teste e roteiro de teste no Studio para cada sistema.
+- Projeto documentado: GDD, roadmap e mais de 200 decisões de design registradas; cada release traz o place pronto (`.rbxl`), changelog e versão semântica.
+
+<a id="screen-tools"></a>
+
+### 🔎 Screen Tools — automação de pentest e OSINT com trava de escopo
+
+<sub><!-- auto:screentools-versao -->v0.1.0<!-- /auto:screentools-versao --> · Python 3.11 · Typer · FastAPI · Pydantic · pytest</sub>
+
+Plataforma modular que recebe um domínio, IP, URL, e-mail ou organização, descobre o tipo de alvo, roda as fases de reconhecimento certas, normaliza os achados e entrega **relatório e roadmap priorizado** do que fazer a seguir.
+
+- **Autorização em primeiro lugar:** nada roda sem passar pelo validador de escopo (`scope.yaml`). O padrão é recusar.
+- **Arquitetura por plugins:** subfinder, httpx, nmap, nuclei, ffuf e sqlmap, chamados como subprocesso, nunca embutidos; o pipeline encadeia os ativos descobertos (subfinder → httpx → …).
+- **Achados num formato único**, alinhado a CVSS/CWE e aos schemas do Nuclei/SARIF, e um motor de regras que cruza achados e sugere caminhos de exploração.
+- **Camada "expert" local (RAG):** ingere manuais e e-books e enriquece cada achado citando a fonte, sem mandar dados dos alvos para a nuvem.
+- Um núcleo, três interfaces: CLI, API REST e painel web.
+
+<a id="hackquiz"></a>
+
+### 🛡️ HackQuiz — aprendizagem em cibersegurança
+
+<p>
+  <a href="https://hackquiz-blackbox.vercel.app"><img alt="Abrir o HackQuiz" src="https://img.shields.io/badge/%E2%96%B6%20Abrir-HackQuiz-0b7a3e?style=for-the-badge"></a>
+</p>
+
+<sub><!-- auto:hackquiz-versao -->v1.5.6<!-- /auto:hackquiz-versao --> · HTML/CSS/JS · Firebase · Cloudflare Pages</sub>
+
+Plataforma em português para estudar segurança da informação por competências: **<!-- auto:hackquiz-perguntas -->173<!-- /auto:hackquiz-perguntas --> perguntas em <!-- auto:hackquiz-materias -->9<!-- /auto:hackquiz-materias --> matérias**, **<!-- auto:hackquiz-exercicios -->30<!-- /auto:hackquiz-exercicios --> exercícios práticos** e um glossário de <!-- auto:hackquiz-termos -->57<!-- /auto:hackquiz-termos --> termos, com explicações referenciadas e repetição espaçada.
+
+- Red Team e Blue Team, redes, criptografia, Linux e Windows, forense, GRC e Direito Digital, com exercícios baseados em artefatos.
+- Regras do Firestore testadas no emulador, cobrindo acessos legítimos e tentativas não autorizadas.
+- Correções de segurança reais no próprio app, como XSS armazenado e injeção causada pelo tratamento de caracteres Unicode.
+- CSP sem `unsafe-inline`, cabeçalhos de segurança na borda, auditoria de acessibilidade e de contraste (WCAG AA) e CI.
+
+<p align="center"><img src="img/hackquiz.png" alt="Tela do HackQuiz" width="640"></p>
+
+<a id="ilumba"></a>
+
+### ✨ Ilumbá — RPG 2D de vida e pós-vida
+
+<p>
+  <a href="https://ilumba.vercel.app"><img alt="Jogar o Ilumbá" src="https://img.shields.io/badge/%E2%96%B6%20Jogar-Ilumb%C3%A1-c6a15b?style=for-the-badge"></a>
+</p>
+
+<sub><!-- auto:rpg-versao -->v0.111.0<!-- /auto:rpg-versao --> · Godot 4 · GDScript · exportação web</sub>
+
+RPG 2D sobre uma vida inteira e o que vem depois dela.
+
+- **Conteúdo em JSON separado da lógica:** histórias, eventos e regras mudam sem tocar no código do jogo.
+- **Vidas inteiras simuladas no CI**, para pegar regressões de balanceamento e de progressão antes da release.
 
 ## Outros produtos no ar
 
@@ -97,19 +177,6 @@ Loja de uma análise personalizada para 2027, entregue em áudios e PDF. O fluxo
 - Área administrativa com sessão assinada, rate limit por IP na borda, proteção CSRF e limpeza dos dados de pedidos não pagos (LGPD).
 - Testes de cada cenário de pagamento (aprovado, pendente, recusado, estorno, valor divergente, Mercado Pago fora do ar) com Vitest e PGlite.
 
-### 🛡️ [HackQuiz](https://hackquiz-blackbox.vercel.app) — aprendizagem em cibersegurança
-
-<sub><!-- auto:hackquiz-versao -->v1.5.6<!-- /auto:hackquiz-versao --> · HTML/CSS/JS · Firebase · Cloudflare Pages</sub>
-
-Plataforma em português para estudar segurança da informação por competências: **<!-- auto:hackquiz-perguntas -->173<!-- /auto:hackquiz-perguntas --> perguntas em <!-- auto:hackquiz-materias -->9<!-- /auto:hackquiz-materias --> matérias**, **<!-- auto:hackquiz-exercicios -->30<!-- /auto:hackquiz-exercicios --> exercícios práticos** e um glossário de <!-- auto:hackquiz-termos -->57<!-- /auto:hackquiz-termos --> termos, com explicações referenciadas e repetição espaçada.
-
-- Red Team e Blue Team, redes, criptografia, Linux e Windows, forense, GRC e Direito Digital, com exercícios baseados em artefatos.
-- Regras do Firestore testadas no emulador, cobrindo acessos legítimos e tentativas não autorizadas.
-- Correções de segurança reais no próprio app, como XSS armazenado e injeção causada pelo tratamento de caracteres Unicode.
-- CSP sem `unsafe-inline`, cabeçalhos de segurança na borda, auditoria de acessibilidade e de contraste (WCAG AA) e CI.
-
-<p align="center"><img src="img/hackquiz.png" alt="Tela do HackQuiz" width="640"></p>
-
 ## Em desenvolvimento
 
 | Projeto | O que é | O que mostra | Tecnologias |
@@ -118,14 +185,12 @@ Plataforma em português para estudar segurança da informação por competênci
 
 ## Jogos
 
-Projetos em que exercito arquitetura de conteúdo, simulação e testes automatizados fora do contexto web.
+Outros jogos em que exercito arquitetura de conteúdo, simulação e testes automatizados. O Tharveth e o Ilumbá estão nos [projetos principais](#projetos-principais).
 
 | Jogo | Descrição | Tecnologias |
 |---|---|---|
 | [⚔️ Runas & Hordas](https://runas-e-hordas.pages.dev) | Survivor-like de fantasia medieval: 12 armas, runas ativáveis, chefes por capítulo e save na nuvem; 96 testes da lógica e simulação com bot | HTML5 Canvas · JavaScript · Cloudflare Pages |
-| [🌅 Ilumbá](https://ilumba.vercel.app) | RPG 2D de vida e pós-vida; conteúdo em JSON separado da lógica e simulação de vidas inteiras no CI | Godot 4 · GDScript |
 | [🌙 Sombraluz](https://sombraluz.pages.dev) | Survivor-like com cidade, classes, equipamentos e ranking online; versão própria para o portal CrazyGames, com anúncios e save pelo SDK | HTML5 Canvas · JavaScript · Firebase · PWA |
-| Tharveth *(em desenvolvimento)* | RPG de fantasia sombria para Roblox, com testes de lógica e simulação de combate com latência | Luau · Rojo · Lune |
 | Firewall FPS *(em desenvolvimento)* | FPS cooperativo de sobrevivência contra hordas | Unity 6 · C# · FishNet |
 
 ## Situação dos projetos
@@ -136,15 +201,17 @@ Projetos em que exercito arquitetura de conteúdo, simulação e testes automati
 |---|---|---|---|---|
 | **[Co(Crie) Seu Ano](https://cocrie-seu-ano.abertos2027.workers.dev)** | v0.3.0 | 14/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fcocrie-seu-ano.abertos2027.workers.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://cocrie-seu-ano.abertos2027.workers.dev) |
 | **[Minha Retrospectiva 2026](https://minha-retrospectiva-2026.pages.dev)** | v0.5.2 | 13/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fminha-retrospectiva-2026.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://minha-retrospectiva-2026.pages.dev) |
-| **[Caminhos Abertos 2027](https://caminhos.abertos2027.workers.dev)** | v1.0.1 | 13/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fcaminhos.abertos2027.workers.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://caminhos.abertos2027.workers.dev) |
+| **Tharveth** | v0.36.0 | 17/12/2026 | 347 | privado |
+| **Screen Tools** | v0.1.0 | — | 4 | privado |
 | **[HackQuiz](https://hackquiz-blackbox.vercel.app)** | v1.5.6 | 29/10/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fhackquiz-blackbox.vercel.app&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://hackquiz-blackbox.vercel.app) |
-| **[Runas & Hordas](https://runas-e-hordas.pages.dev)** | v0.35.0 | 07/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Frunas-e-hordas.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://runas-e-hordas.pages.dev) |
 | **[Ilumbá](https://ilumba.vercel.app)** | v0.111.0 | 06/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Filumba.vercel.app&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://ilumba.vercel.app) |
+| **[Caminhos Abertos 2027](https://caminhos.abertos2027.workers.dev)** | v1.0.1 | 13/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fcaminhos.abertos2027.workers.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://caminhos.abertos2027.workers.dev) |
+| **[Runas & Hordas](https://runas-e-hordas.pages.dev)** | v0.35.0 | 07/11/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Frunas-e-hordas.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://runas-e-hordas.pages.dev) |
 | **[Sombraluz](https://sombraluz.pages.dev)** | v0.45.1 | 31/10/2026 | — | [![site](https://img.shields.io/website?url=https%3A%2F%2Fsombraluz.pages.dev&label=&up_message=no%20ar&down_message=fora%20do%20ar&style=flat-square)](https://sombraluz.pages.dev) |
 
 <!-- /auto:status -->
 
-<sub>Tabela, versões e números do HackQuiz atualizados por uma GitHub Action deste repositório. Última mudança: <!-- auto:atualizado -->04/12/2026<!-- /auto:atualizado -->.</sub>
+<sub>Projetos privados aparecem sem link para o site. Tabela, versões e números do HackQuiz e do Tharveth atualizados por uma GitHub Action deste repositório. Última mudança: <!-- auto:atualizado -->04/12/2026<!-- /auto:atualizado -->.</sub>
 
 ## Competências
 
@@ -153,13 +220,14 @@ Projetos em que exercito arquitetura de conteúdo, simulação e testes automati
 | **Produtos digitais** | Página de vendas com foco em conversão no celular, checkout (Kiwify, Mercado Pago), entrega automatizada, acesso por código e LGPD |
 | **Segurança de aplicações** | OWASP Top 10, XSS e injeção, validação de entrada, controle de acesso, regras do Firestore, CSP, HSTS, clickjacking, cookies, cabeçalhos HTTP e IP confiável atrás de proxy |
 | **Testes e QA** | Testes unitários e de integração, regressão, testes de regras de segurança e de cenários de pagamento, simulação automatizada e CI |
-| **Desenvolvimento web** | JavaScript, TypeScript, HTML/CSS, Next.js, aplicações responsivas, PWA e acessibilidade (WCAG AA) |
+| **Desenvolvimento web** | JavaScript, TypeScript, Python, HTML/CSS, Next.js, FastAPI, aplicações responsivas, PWA e acessibilidade (WCAG AA) |
 | **Integração de APIs** | Kiwify, Mercado Pago (checkout, webhooks e conferência do pagamento no servidor), Mercado Livre; validação com Zod |
 | **Dados e backend** | Neon/PostgreSQL, Prisma, Drizzle, Cloudflare D1, Firebase/Firestore; regras de acesso e validação no servidor |
 | **Cloud** | Cloudflare Workers, Pages, D1, R2 e Web Analytics; OpenNext para Next.js na borda; cabeçalhos e segredos por ambiente |
 | **Entrega e automação** | Git, GitHub Actions, CI, versionamento semântico, changelog, releases e deploy por tag |
+| **Ferramentas de segurança** | Automação de recon e OSINT em Python (subfinder, httpx, nmap, nuclei, ffuf, sqlmap), trava de escopo, normalização de achados (CVSS/CWE, SARIF) e RAG local |
 | **Fundamentos de segurança** | Redes, criptografia, Linux, Windows, forense, GRC, LGPD, CTFs e prática em laboratório |
-| **Jogos** | Godot 4/GDScript, Unity/C#, HTML5 Canvas, Luau/Roblox; combate, progressão, conteúdo e simulação |
+| **Jogos** | Luau/Roblox (Rojo, Lune), Godot 4/GDScript, Unity/C#, HTML5 Canvas; combate autoritativo no servidor, compensação de latência, progressão, conteúdo e simulação |
 
 ## Como trabalho
 
@@ -172,7 +240,7 @@ Projetos em que exercito arquitetura de conteúdo, simulação e testes automati
 
 ## Contato
 
-Aberto a conversar sobre **produtos digitais, segurança de aplicações, QA, integração de pagamentos e desenvolvimento web**, além de oportunidades e projetos técnicos.
+Aberto a conversar sobre **produtos digitais, segurança de aplicações, automação de segurança, QA, integração de pagamentos, desenvolvimento web e jogos**, além de oportunidades e projetos técnicos.
 
 [Abra uma issue neste repositório](https://github.com/O-Azevedo/O-Azevedo/issues/new) para entrar em contato.
 
